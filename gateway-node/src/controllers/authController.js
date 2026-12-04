@@ -14,7 +14,7 @@ const login = async (req, res) => {
 
         const token = jwt.sign(
             { id: usuario.id, nome: usuario.nome, tipo: usuario.tipo },
-            'chave_secreta_epra_2026', // Em um cenário real, isso fica oculto em um arquivo .env
+            process.env.JWT_SECRET, // Definida no .env (local) ou nas variáveis de ambiente do Render
             { expiresIn: '8h' }
         );
 
