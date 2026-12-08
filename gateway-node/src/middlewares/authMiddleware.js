@@ -11,7 +11,7 @@ const verificarToken = (req, res, next) => {
 
     try {
         // A MESMA chave secreta do seu authController.js!
-        const secret = 'chave_secreta_epra_2026'; 
+        const secret = process.env.JWT_SECRET;
         
         // Se a chave não bater, o jwt.verify joga um erro e vai direto para o catch
         const decodificado = jwt.verify(token, secret);
@@ -34,7 +34,7 @@ const authMiddleware = (req, res, next) => {
     const token = authHeader.split(' ')[1];
 
     try {
-        const decoded = jwt.verify(token, 'chave_secreta_epra_2026');
+        const decoded = jwt.verify(token, process.env.JWT_SECRET);
         req.usuario = decoded;
         next();
     } catch (err) {
